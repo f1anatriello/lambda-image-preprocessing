@@ -1,0 +1,4 @@
+image_class,requests,client_p50_s,client_p95_s,client_p99_s,fetch_mean_ms,processing_mean_ms,upload_mean_ms,lambda_total_mean_ms
+small,15000,0.247,0.31,0.556,29,16,72,117
+medium,15000,0.285,0.349,0.429,36,47,72,155
+large,14896,0.429,0.503,0.578,84,140,72,296
