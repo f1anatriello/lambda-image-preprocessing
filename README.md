@@ -95,13 +95,14 @@ Per-request files for the image size, ramp and burst tests are not included.
 | Path | Content |
 |---|---|
 | [`lambda/`](lambda) | The Lambda function |
-| [`load-tests/`](load-tests) | Locust scenarios and a script that summarises the results |
+| [`load-tests/`](load-tests) | Version 1.0 of the Locust scenarios, and a script that summarises the results |
 | [`results/`](results) | Summary tables of the five experiments, and raw data in `results/raw/` |
 | [`docs/`](docs) | Project report, architecture diagram and figures |
 
 **About the code.** The exact files deployed for the final tests were not kept. `lambda_function.py` is an earlier
-version updated to match the pipeline described in the project report, and the load shapes were rebuilt from the
-recorded test runs. The results come from the original tests, not from this code. Comments are in Italian.
+version updated to match the pipeline described in the project report. The load tests are **version 1.0**: they were
+improved afterwards to reach the results shown in the plots, so their user counts and durations differ from the tables
+above. Comments are in Italian.
 
 ## Run it
 
@@ -115,25 +116,19 @@ curl -X POST "$API_HOST/process" -H "Content-Type: application/json" \
   -d '{"key": "medium_1.jpg", "image_class": "medium", "test_id": "manual"}'
 ```
 
-**Load tests.** These generate real traffic on your AWS account, so check your limits and budget first.
+**Load tests (version 1.0).** The first set of Locust scenarios, kept to show the approach:
 
-```bash
-cd load-tests && pip install -r requirements.txt
-export API_HOST="https://<api-id>.execute-api.<region>.amazonaws.com" API_PATH=/process
+| Script in `load-tests/` | Scenario |
+|---|---|
+| `1_vertical_scaling.py` | Fixed load, repeated for each memory size |
+| `2_sensibilita_dimensione.py` | Fixed load, repeated for each image size |
+| `3_rampa_continua.py` | Warm-up, ramp-up, steady load and ramp-down |
+| `4_bursty.py` | Low load with two sudden spikes |
+| `5_cold_start.py` | One request per user after an idle period |
+| `6_disponibilita.py` | Load raised in steps to look for the throttling limit |
+| `common.py` | Shared code |
 
-# Memory: change it on the function, then run once per value
-EXPERIMENT=2 COUNT=30 REPETITIONS=10 MEMORY_MB=1024 locust -f locustfile.py --host "$API_HOST" --headless --users 10 --spawn-rate 10
-
-# Image size (COUNT × REPETITIONS requests per class)
-EXPERIMENT=1 COUNT=200 REPETITIONS=75 locust -f locustfile.py --host "$API_HOST" --headless --users 50 --spawn-rate 50
-
-# Load shapes (COUNT is the number of images available per class)
-EXPERIMENT=3 COUNT=200 CYCLE_TASKS=true locust -f ramp_shape.py --host "$API_HOST" --headless
-EXPERIMENT=4 COUNT=200 CYCLE_TASKS=true locust -f burst_shape.py --host "$API_HOST" --headless
-EXPERIMENT=5 COUNT=200 CYCLE_TASKS=true locust -f cold_start_shape.py --host "$API_HOST" --headless
-
-python analyze_results.py results/<file>.csv --group-by cold_start
-```
+`analyze_results.py` summarises the per-request files in `results/raw/`.
 
 ## Limits
 
