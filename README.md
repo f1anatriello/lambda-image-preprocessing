@@ -77,13 +77,26 @@ large images:
 For small and medium images, S3 requests cost more than the Lambda compute. Prices are for `us-east-1` in July 2026 and
 exclude storage, logs, data transfer and the free tier.
 
+## Testing
+
+| Claim | Evidence |
+|---|---|
+| No errors or throttles, ramp | [plot](docs/plots/ramp_errors_throttles.svg), [CloudWatch](results/raw/ramp_cloudwatch.csv), [Locust](results/raw/ramp_locust_stats.csv) |
+| No errors or throttles, bursts | [plot](docs/plots/burst_errors_throttles.svg), [CloudWatch](results/raw/burst_cloudwatch.csv), [Locust](results/raw/burst_locust_stats.csv) |
+| No errors or throttles, cold start | [plot](docs/plots/cold_start_errors_throttles.svg), [CloudWatch](results/raw/cold_start_cloudwatch.csv), [Locust](results/raw/cold_start_locust_stats.csv) |
+| Lambda scales out with the load | Concurrency: [ramp](docs/plots/ramp_concurrency.svg), [bursts](docs/plots/burst_concurrency.svg), [cold start](docs/plots/cold_start_concurrency.svg) |
+| Cold start cost | [Init duration](docs/plots/cold_start_init_duration.svg), [every request](results/raw/cold_start_requests.csv.gz) |
+| Effect of memory | Every request at [256](results/raw/memory_256mb_requests.csv.gz), [512](results/raw/memory_512mb_requests.csv.gz), [1024](results/raw/memory_1024mb_requests.csv.gz), [1769](results/raw/memory_1769mb_requests.csv.gz) and [2048 MB](results/raw/memory_2048mb_requests.csv.gz) |
+
+Per-request files for the image size, ramp and burst tests are not included.
+
 ## Repository
 
 | Path | Content |
 |---|---|
 | [`lambda/`](lambda) | The Lambda function |
 | [`load-tests/`](load-tests) | Locust scenarios and a script that summarises the results |
-| [`results/`](results) | Summary tables of the five experiments |
+| [`results/`](results) | Summary tables of the five experiments, and raw data in `results/raw/` |
 | [`docs/`](docs) | Project report, architecture diagram and figures |
 
 **About the code.** The exact files deployed for the final tests were not kept. `lambda_function.py` is an earlier

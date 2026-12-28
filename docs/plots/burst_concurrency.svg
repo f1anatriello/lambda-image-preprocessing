@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="520.0" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">Lambda Concurrent Executions Over Time</text>
+<text x="22" y="260.0" transform="rotate(-90 22 260.0)" text-anchor="middle" font-family="Arial" font-size="14">concurrent executions</text>
+<text x="520.0" y="504" text-anchor="middle" font-family="Arial" font-size="14">minutes from start</text>
+<line x1="76" y1="446.00" x2="1006" y2="446.00" stroke="#e5e7eb"/>
+<text x="66" y="450.00" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">0.0</text>
+<line x1="76" y1="369.20" x2="1006" y2="369.20" stroke="#e5e7eb"/>
+<text x="66" y="373.20" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">18.2</text>
+<line x1="76" y1="292.40" x2="1006" y2="292.40" stroke="#e5e7eb"/>
+<text x="66" y="296.40" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">36.3</text>
+<line x1="76" y1="215.60" x2="1006" y2="215.60" stroke="#e5e7eb"/>
+<text x="66" y="219.60" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">54.5</text>
+<line x1="76" y1="138.80" x2="1006" y2="138.80" stroke="#e5e7eb"/>
+<text x="66" y="142.80" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">72.7</text>
+<line x1="76" y1="62.00" x2="1006" y2="62.00" stroke="#e5e7eb"/>
+<text x="66" y="66.00" text-anchor="end" font-family="Arial" font-size="12" fill="#374151">90.8</text>
+<text x="76.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">0</text>
+<text x="192.25" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">1</text>
+<text x="308.50" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">2</text>
+<text x="424.75" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">3</text>
+<text x="541.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">4</text>
+<text x="657.25" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">5</text>
+<text x="773.50" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">6</text>
+<text x="889.75" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">7</text>
+<text x="1006.00" y="472" text-anchor="middle" font-family="Arial" font-size="12" fill="#374151">8</text>
+<polyline points="76.00,403.73 192.25,403.73 308.50,112.09 424.75,128.99 541.00,403.73 657.25,112.09 773.50,188.17 889.75,403.73 1006.00,403.73" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="76" y="477" width="12" height="12" fill="#2563eb"/>
+<text x="94" y="488" font-family="Arial" font-size="13">ConcurrentExecutions MAX</text>
+</svg>
